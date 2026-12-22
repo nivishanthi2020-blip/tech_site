@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechSpark 2027 | One day. Five events. Endless ideas.</title>
+<meta name="description" content="TechSpark 2027 is a college tech fest on 20 February 2027, 9 AM, at the College Main Auditorium. Coding Contest, Quiz, Poster Design, Project Expo and Gaming.">
+<style>
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #4C1D95;
+  --background-color: #F5F3FF;
+  --accent-color: #BE185D;
+  --text-color: #1F2937;
+  --heading-font: "Trebuchet MS", sans-serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+
+/* BASIC SETUP */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  font-family: var(--body-font);
+  color: var(--text-color);
+  background: var(--background-color);
+  line-height: 1.7;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading-font);
+  color: var(--main-color);
+  line-height: 1.15;
+}
+
+h2 { font-size: 2.3rem; margin-bottom: 14px; }
+h3 { font-size: 1.25rem; margin-bottom: 6px; }
+
+.container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+section { padding: 84px 0; }
+
+.white-band { background: white; }
+
+/* SECTION TITLES */
+.label {
+  display: inline-block;
+  font-family: var(--heading-font);
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 8px;
+}
+.title-bar {
+  width: 70px;
+  height: 5px;
+  border-radius: var(--corner);
+  background: linear-gradient(90deg, var(--main-color), var(--accent-color));
+  margin-bottom: 30px;
+}
+.section-intro { margin-bottom: 30px; max-width: 620px; }
+
+/* BUTTONS */
+.button {
+  display: inline-block;
+  background: var(--accent-color);
+  color: white;
+  font-family: var(--heading-font);
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 15px 34px;
+  border: none;
+  border-radius: var(--corner);
+  cursor: pointer;
+  box-shadow: 0 10px 24px -10px var(--accent-color);
+  transition: transform var(--hover-time), box-shadow var(--hover-time);
+}
+.button:hover, .button:focus-visible {
+  transform: translateY(var(--hover-lift));
+  box-shadow: 0 20px 30px -12px var(--accent-color);
+}
+
+/* FADE-IN ON SCROLL */
+.fade {
+  opacity: 0;
+  transform: translateY(var(--fade-distance));
+  transition: opacity var(--fade-time) ease, transform var(--fade-time) ease;
+}
+.fade.show { opacity: 1; transform: translateY(0); }
+
+/* HEADER */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--main-color);
+  box-shadow: 0 4px 18px -8px var(--text-color);
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.logo {
+  font-family: var(--heading-font);
+  font-size: 1.35rem;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--hover-time);
+}
+nav a:hover, nav a:focus-visible { border-bottom-color: var(--accent-color); }
+
+/* HERO */
+.hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 90px 0 110px;
+  background: linear-gradient(135deg, var(--main-color) 0%, var(--main-color) 45%, var(--accent-color) 130%);
+}
+.hero .container { position: relative; z-index: 1; }
+.hero h1 {
+  color: white;
+  font-size: clamp(2.3rem, 7vw, 4.4rem);
+  margin: 18px auto 18px;
+  max-width: 800px;
+}
+.hero-text { color: white; max-width: 540px; margin: 0 auto 34px; }
+.pill {
+  display: inline-block;
+  color: white;
+  font-size: 0.9rem;
+  padding: 8px 18px;
+  border: 1px solid white;
+  border-radius: 999px;
+}
+
+/* Glowing circles and floating emojis behind the hero text */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent-color);
+  opacity: 0.35;
+  filter: blur(70px);
+}
+.glow.one { width: 320px; height: 320px; top: -90px; left: -80px; }
+.glow.two { width: 380px; height: 380px; bottom: -160px; right: -90px; }
+.floater {
+  position: absolute;
+  font-size: 2.6rem;
+  opacity: 0.55;
+  animation: float 6s ease-in-out infinite;
+}
+.floater.a { top: 14%; left: 7%; }
+.floater.b { top: 20%; right: 8%; animation-delay: 1.5s; }
+.floater.c { bottom: 16%; left: 12%; animation-delay: 3s; }
+.floater.d { bottom: 20%; right: 13%; animation-delay: 4.5s; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-22px) rotate(6deg); }
+}
+
+/* COUNTDOWN */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  max-width: 560px;
+  margin: 0 auto 38px;
+}
+.time-box {
+  color: white;
+  border: 1px solid white;
+  border-radius: var(--corner);
+  padding: 18px 6px 14px;
+  background: linear-gradient(160deg, var(--accent-color), transparent 140%);
+  box-shadow: 0 14px 30px -18px var(--text-color);
+}
+.time-number {
+  display: block;
+  font-family: var(--heading-font);
+  font-size: clamp(1.8rem, 7vw, 3rem);
+  font-weight: bold;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.time-word { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; }
+.started {
+  color: white;
+  font-family: var(--heading-font);
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-weight: bold;
+  margin-bottom: 38px;
+}
+
+/* ABOUT */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+.fact {
+  background: white;
+  border-radius: var(--corner);
+  padding: 22px;
+  border-left: 5px solid var(--accent-color);
+  box-shadow: 0 14px 28px -22px var(--main-color);
+}
+.fact .emoji { font-size: 1.8rem; display: block; }
+.fact strong { font-family: var(--heading-font); font-size: 1.15rem; color: var(--main-color); }
+
+/* EVENT CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 20px;
+}
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--background-color);
+  border-radius: var(--corner);
+  padding: 30px 22px 26px;
+  box-shadow: 0 14px 28px -24px var(--main-color);
+  transition: transform var(--hover-time), box-shadow var(--hover-time);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--main-color), var(--accent-color));
+}
+.card:hover {
+  transform: translateY(var(--hover-lift));
+  box-shadow: 0 26px 34px -20px var(--main-color);
+}
+.card .icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  font-size: 2rem;
+  border-radius: var(--corner);
+  background: linear-gradient(135deg, var(--main-color), var(--accent-color));
+  margin-bottom: 16px;
+  transition: transform var(--hover-time);
+}
+.card:hover .icon { transform: rotate(-8deg) scale(1.08); }
+.card .number {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-family: var(--heading-font);
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--main-color);
+  opacity: 0.2;
+}
+.card p { font-size: 0.9rem; }
+
+/* SCHEDULE TIMELINE */
+.timeline { position: relative; list-style: none; max-width: 640px; padding-left: 34px; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px; bottom: 8px; left: 9px;
+  width: 4px;
+  border-radius: var(--corner);
+  background: linear-gradient(180deg, var(--main-color), var(--accent-color));
+}
+.timeline li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  background: white;
+  border-radius: var(--corner);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 14px 28px -24px var(--main-color);
+  transition: transform var(--hover-time);
+}
+.timeline li:hover { transform: translateX(8px); }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: white;
+  border: 5px solid var(--accent-color);
+}
+.timeline .time {
+  min-width: 78px;
+  text-align: center;
+  font-family: var(--heading-font);
+  font-weight: bold;
+  color: white;
+  background: var(--main-color);
+  border-radius: var(--corner);
+  padding: 4px 12px;
+}
+.timeline .what { font-family: var(--heading-font); font-size: 1.1rem; font-weight: bold; color: var(--main-color); }
+
+/* FAQS */
+.faq-list { max-width: 760px; }
+.faq { margin-bottom: 14px; }
+.faq-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: var(--accent-color);
+  color: white;
+  font-family: var(--heading-font);
+  font-size: 1.08rem;
+  font-weight: bold;
+  padding: 17px 22px;
+  border: none;
+  border-radius: var(--corner);
+  cursor: pointer;
+  transition: transform var(--hover-time);
+}
+.faq-question:hover { transform: translateX(6px); }
+.faq-question .sign { font-size: 1.5rem; line-height: 1; transition: transform var(--hover-time); }
+.faq.is-open .sign { transform: rotate(45deg); }
+.faq-answer {
+  display: none;
+  background: var(--background-color);
+  border-left: 5px solid var(--main-color);
+  border-radius: var(--corner);
+  padding: 16px 22px;
+  margin-top: 6px;
+}
+.faq.is-open .faq-answer { display: block; }
+
+/* CONTACT */
+.contact-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+.contact-list li {
+  background: white;
+  border-radius: var(--corner);
+  padding: 24px 22px;
+  box-shadow: 0 14px 28px -24px var(--main-color);
+  transition: transform var(--hover-time);
+}
+.contact-list li:hover { transform: translateY(var(--hover-lift)); }
+.contact-list .emoji { font-size: 1.8rem; display: block; margin-bottom: 4px; }
+.contact-list strong { display: block; color: var(--main-color); font-family: var(--heading-font); font-size: 1.1rem; }
+
+/* FOOTER */
+footer {
+  background: linear-gradient(135deg, var(--main-color), var(--main-color) 60%, var(--accent-color) 160%);
+  color: white;
+  text-align: center;
+  padding: 34px 0;
+  font-size: 0.9rem;
+}
+footer .big { font-family: var(--heading-font); font-size: 1.3rem; font-weight: bold; }
+
+/* SMALL SCREENS */
+@media (max-width: 640px) {
+  section { padding: 56px 0; }
+  h2 { font-size: 1.8rem; }
+  .header-row { justify-content: center; text-align: center; }
+  nav ul { justify-content: center; gap: 2px 14px; }
+  nav a { font-size: 0.8rem; }
+  html { scroll-padding-top: 120px; }
+  .hero { padding: 60px 0 76px; }
+  .hero .button { width: 100%; }
+  .countdown { gap: 8px; }
+  .time-word { font-size: 0.6rem; letter-spacing: 1px; }
+  .floater { font-size: 1.7rem; opacity: 0.3; }
+}
+
+/* RESPECT "REDUCE MOTION" SETTINGS */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade { opacity: 1; transform: none; transition: none; }
+  .floater { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER SECTION -->
+<header>
+  <div class="container header-row">
+    <a class="logo" href="#home">⚡ TechSpark 2027</a>
+    <nav aria-label="Main menu">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#faqs">FAQs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero fade" id="home">
+  <div class="glow one" aria-hidden="true"></div>
+  <div class="glow two" aria-hidden="true"></div>
+  <span class="floater a" aria-hidden="true">💻</span>
+  <span class="floater b" aria-hidden="true">🚀</span>
+  <span class="floater c" aria-hidden="true">💡</span>
+  <span class="floater d" aria-hidden="true">🎮</span>
+
+  <div class="container">
+    <p class="pill">📅 20 February 2027 · 9 AM · 📍 College Main Auditorium</p>
+    <h1>One day. Five events. Endless ideas.</h1>
+    <p class="hero-text">TechSpark 2027 is our college tech fest. Pick an event, bring your ideas and join in.</p>
+
+    <!-- COUNTDOWN -->
+    <div id="countdown-area" aria-live="off">
+      <div class="countdown" role="timer" aria-label="Time left until TechSpark 2027">
+        <div class="time-box"><span class="time-number" id="days">00</span><span class="time-word">Days</span></div>
+        <div class="time-box"><span class="time-number" id="hours">00</span><span class="time-word">Hours</span></div>
+        <div class="time-box"><span class="time-number" id="minutes">00</span><span class="time-word">Minutes</span></div>
+        <div class="time-box"><span class="time-number" id="seconds">00</span><span class="time-word">Seconds</span></div>
+      </div>
+    </div>
+
+    <a class="button" href="#events">View Events</a>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="fade" id="about">
+  <div class="container">
+    <span class="label">About</span>
+    <h2>What is TechSpark 2027?</h2>
+    <div class="title-bar"></div>
+    <p class="section-intro">TechSpark 2027 is a one-day college tech fest for students, with five events: Coding Contest, Quiz, Poster Design, Project Expo and Gaming.</p>
+    <p>Add details here</p>
+
+    <div class="facts">
+      <div class="fact"><span class="emoji" aria-hidden="true">📅</span><strong>20 February 2027</strong><br>Date</div>
+      <div class="fact"><span class="emoji" aria-hidden="true">🕘</span><strong>9 AM</strong><br>Start time</div>
+      <div class="fact"><span class="emoji" aria-hidden="true">📍</span><strong>College Main Auditorium</strong><br>Venue</div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS SECTION -->
+<section class="white-band fade" id="events">
+  <div class="container">
+    <span class="label">Events</span>
+    <h2>Five events, one big day</h2>
+    <div class="title-bar"></div>
+    <div class="cards">
+      <div class="card">
+        <span class="number" aria-hidden="true">01</span>
+        <span class="icon" aria-hidden="true">💻</span>
+        <h3>Coding Contest</h3>
+        <p>Add details here</p>
+      </div>
+      <div class="card">
+        <span class="number" aria-hidden="true">02</span>
+        <span class="icon" aria-hidden="true">🧠</span>
+        <h3>Quiz</h3>
+        <p>Add details here</p>
+      </div>
+      <div class="card">
+        <span class="number" aria-hidden="true">03</span>
+        <span class="icon" aria-hidden="true">🎨</span>
+        <h3>Poster Design</h3>
+        <p>Add details here</p>
+      </div>
+      <div class="card">
+        <span class="number" aria-hidden="true">04</span>
+        <span class="icon" aria-hidden="true">🛠️</span>
+        <h3>Project Expo</h3>
+        <p>Add details here</p>
+      </div>
+      <div class="card">
+        <span class="number" aria-hidden="true">05</span>
+        <span class="icon" aria-hidden="true">🎮</span>
+        <h3>Gaming</h3>
+        <p>Add details here</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE SECTION -->
+<section class="fade" id="schedule">
+  <div class="container">
+    <span class="label">Schedule</span>
+    <h2>How the day runs</h2>
+    <div class="title-bar"></div>
+    <ol class="timeline">
+      <li><span class="time">9 AM</span><span class="what">🎤 Inauguration</span></li>
+      <li><span class="time">10 AM</span><span class="what">🚀 Events begin</span></li>
+      <li><span class="time">1 PM</span><span class="what">🍱 Lunch</span></li>
+      <li><span class="time">2 PM</span><span class="what">🏁 Finals</span></li>
+      <li><span class="time">4 PM</span><span class="what">🏆 Prize distribution</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- FAQS SECTION -->
+<section class="white-band fade" id="faqs">
+  <div class="container">
+    <span class="label">FAQs</span>
+    <h2>Questions and answers</h2>
+    <div class="title-bar"></div>
+    <div class="faq-list">
+      <div class="faq">
+        <button class="faq-question" aria-expanded="false" aria-controls="answer-1">
+          <span>When and where is TechSpark 2027?</span><span class="sign" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" id="answer-1">
+          <p>On 20 February 2027, starting at 9 AM, in the College Main Auditorium.</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <button class="faq-question" aria-expanded="false" aria-controls="answer-2">
+          <span>Which events can I join?</span><span class="sign" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" id="answer-2">
+          <p>There are five events: Coding Contest, Quiz, Poster Design, Project Expo and Gaming.</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <button class="faq-question" aria-expanded="false" aria-controls="answer-3">
+          <span>How do I take part?</span><span class="sign" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" id="answer-3">
+          <p>Add details here</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="fade" id="contact">
+  <div class="container">
+    <span class="label">Contact</span>
+    <h2>Get in touch</h2>
+    <div class="title-bar"></div>
+    <ul class="contact-list">
+      <li><span class="emoji" aria-hidden="true">📍</span><strong>Venue</strong>College Main Auditorium</li>
+      <li><span class="emoji" aria-hidden="true">🧑‍💼</span><strong>Coordinator</strong>Add details here</li>
+      <li><span class="emoji" aria-hidden="true">📞</span><strong>Phone</strong>Add details here</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER SECTION -->
+<footer>
+  <div class="container">
+    <p class="big">⚡ TechSpark 2027</p>
+    <p>One day. Five events. Endless ideas.</p>
+    <p>20 February 2027 · College Main Auditorium</p>
+  </div>
+</footer>
+
+<script>
+// EDIT ZONE 3: SETTINGS
+const FADE_START = 0.2;
+const EVENT_DATE = "2027-02-20T09:00:00";
+
+// LIVE COUNTDOWN to the event
+const eventTime = new Date(EVENT_DATE).getTime();
+const countdownArea = document.getElementById("countdown-area");
+
+function twoDigits(number) {
+  return number < 10 ? "0" + number : String(number);
+}
+
+function updateCountdown() {
+  const left = eventTime - Date.now();
+
+  // When the time is over, show the message and stop counting
+  if (left <= 0) {
+    countdownArea.innerHTML = '<p class="started">🎉 The event has started!</p>';
+    clearInterval(countdownTimer);
+    return;
+  }
+
+  const totalSeconds = Math.floor(left / 1000);
+  document.getElementById("days").textContent = twoDigits(Math.floor(totalSeconds / 86400));
+  document.getElementById("hours").textContent = twoDigits(Math.floor(totalSeconds / 3600) % 24);
+  document.getElementById("minutes").textContent = twoDigits(Math.floor(totalSeconds / 60) % 60);
+  document.getElementById("seconds").textContent = twoDigits(totalSeconds % 60);
+}
+
+const countdownTimer = setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// FADE IN ON SCROLL
+const fadeItems = document.querySelectorAll(".fade");
+if ("IntersectionObserver" in window) {
+  const watcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        watcher.unobserve(entry.target);
+      }
+    });
+  }, { threshold: FADE_START });
+  fadeItems.forEach(function (item) { watcher.observe(item); });
+} else {
+  fadeItems.forEach(function (item) { item.classList.add("show"); });
+}
+
+// FAQS: open and close on click
+document.querySelectorAll(".faq-question").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const isOpen = button.parentElement.classList.toggle("is-open");
+    button.setAttribute("aria-expanded", isOpen);
+  });
+});
+
+// SMOOTH SCROLL for menu and button clicks
+document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+  link.addEventListener("click", function (event) {
+    const target = document.querySelector(link.getAttribute("href"));
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+</script>
+</body>
+</html>
